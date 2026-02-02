@@ -1,7 +1,7 @@
 package UTrip.UTrip.dto;
 
 public record RegisterUserDto(
-        String user,
+        String name,
         String email,
         String password
 ) {}

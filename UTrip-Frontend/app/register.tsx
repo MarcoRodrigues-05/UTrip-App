@@ -6,7 +6,7 @@ import { register } from "@/services/api";
 
 export default function Register() {
     const router = useRouter();
-    const [user, setUser] = useState("");
+    const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
@@ -18,8 +18,8 @@ export default function Register() {
 
             <TextInput
                 placeholder="Nome de usuário"
-                value={user}
-                onChangeText={setUser}
+                value={name}
+                onChangeText={setName}
                 style={{
                     width: "80%",
                     borderWidth: 1,
@@ -60,13 +60,13 @@ export default function Register() {
                     alignItems: "center",
                 }}
                 onPress={ async () => {
-                    if (!user || !email || !password) {
+                    if (!name || !email || !password) {
                         alert("Preencha todos os campos");
                         return;
                     }
 
                     try {
-                        await register(user, email, password);
+                        await register(name, email, password);
                         alert("Cadastro realizado com sucesso");
                         router.replace("/");
                     } catch (error) {

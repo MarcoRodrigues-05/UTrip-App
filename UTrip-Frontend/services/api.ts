@@ -15,14 +15,14 @@ export const login = async (email: string, password: string) => {
 };
 
 export const register = async (
-  user: string,
+  name: string,
   email: string,
   password: string
 ) => {
   const response = await fetch(`${BASE_URL}/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: user, email, password }),
+    body: JSON.stringify({ name: name, email, password }),
   });
 
   if (!response.ok) {

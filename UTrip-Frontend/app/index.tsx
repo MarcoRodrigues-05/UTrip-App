@@ -59,7 +59,12 @@ const router = useRouter();
             await AsyncStorage.setItem("user", JSON.stringify(user));
 
             // navegar
-            router.replace("/home");
+            if (user.role === "ROLE_DRIVER"){
+              router.replace("/driver");
+            } else {
+              router.replace("/home");
+            }
+            
           } catch (error) {
             alert("Email ou senha inválidos");
           }
@@ -75,7 +80,7 @@ const router = useRouter();
       </TouchableOpacity>
 
             <TouchableOpacity onPress={() => router.push("/register")}>
-        <Text style={{ color: "blue", marginTop: 20}}>Fazer Login</Text>
+        <Text style={{ color: "blue", marginTop: 20}}>Criar conta</Text>
       </TouchableOpacity>
 
     </View>

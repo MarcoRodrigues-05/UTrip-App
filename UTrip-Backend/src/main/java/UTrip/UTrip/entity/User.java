@@ -29,9 +29,11 @@ public class User {
     @NotBlank
     private String password;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
 
-
-    // Getters ee Setters estão nos:
+    // Getters e Setters estão nos:
     // @Getter
     // @Setter
     // @AllArgsConstructor
